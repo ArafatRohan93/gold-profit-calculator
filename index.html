@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Profit Calculator | Smart Pricing</title>
+    <meta name="description" content="Calculate the required selling price for gold considering desired profit and platform fees.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode" tabindex="0">
+        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    </div>
+
+    <main class="calculator-container">
+        <div class="calculator-card">
+            <header class="card-header">
+                <div class="logo-area">
+                    <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    <h1>Gold Profit Calculator</h1>
+                </div>
+                <p>Determine your required selling price accurately.</p>
+            </header>
+
+            <form id="calculatorForm" novalidate>
+                <div class="input-group">
+                    <label for="costPrice">Cost Price (BDT per gram)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">৳</span>
+                        <input type="number" id="costPrice" placeholder="0.00" min="0" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="desiredProfit">Desired Profit (%)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="desiredProfit" placeholder="0.00" min="0" step="0.01" required>
+                        <span class="percent-symbol">%</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="platformFee">Platform Fee (%)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="platformFee" placeholder="0.00" min="0" max="99.99" step="0.01" required>
+                        <span class="percent-symbol">%</span>
+                    </div>
+                    <span class="error-message" id="feeError">Fee must be less than 100%</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+
+            <div class="results-section">
+                <div class="result-box primary-result">
+                    <span class="result-label">Required Selling Price</span>
+                    <div class="result-value">
+                        <span class="currency">৳</span>
+                        <span id="sellingPriceResult">0.00</span>
+                    </div>
+                </div>
+                
+                <div class="result-box secondary-result">
+                    <span class="result-label">Net Profit</span>
+                    <div class="result-value">
+                        <span class="currency">৳</span>
+                        <span id="netProfitResult">0.00</span>
+                    </div>
+                </div>
+
+                <button type="button" id="copyBtn" class="btn btn-primary" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span>Copy Result</span>
+                </button>
+            </div>
+            
+            <!-- Toast notification for copy action -->
+            <div id="toast" class="toast">Copied to clipboard!</div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
