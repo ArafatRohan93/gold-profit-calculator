@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Exchange | Gold Calculator</title>
+    <meta name="description" content="Calculate net value format old gold exchange.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode" tabindex="0">
+        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="feather feather-moon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg id="sun-icon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" class="feather feather-sun">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+    </div>
+
+    <main class="calculator-container">
+        <nav class="app-nav">
+            <a href="index.html" class="nav-link">Profit</a>
+            <a href="converter.html" class="nav-link">Converter</a>
+            <a href="exchange.html" class="nav-link active">Exchange</a>
+        </nav>
+        <div class="calculator-card">
+            <header class="card-header">
+                <div class="logo-area">
+                    <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <h1>Old Gold Exchange</h1>
+                </div>
+                <p>Calculate deduction and net value of old gold.</p>
+            </header>
+
+            <form id="exchangeForm" novalidate>
+                <div class="input-group">
+                    <label for="oldGoldWeight">Gold Weight</label>
+                    <div class="input-wrapper" style="display: flex; gap: 0.5rem;">
+                        <input type="number" id="oldGoldWeight" placeholder="0.00" min="0" step="0.001" required
+                            style="flex: 2;">
+                        <select id="weightUnit"
+                            style="flex: 1; padding: 0.75rem; border-radius: 12px; border: 1px solid var(--input-border); background-color: var(--input-bg); color: var(--text-primary); outline: none; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 500;">
+                            <option value="gram">Gram</option>
+                            <option value="vori">Vori</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="marketPrice">Market Price (per unit)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">৳</span>
+                        <input type="number" id="marketPrice" placeholder="0.00" min="0" step="0.01" required
+                            style="padding-left: 2rem;">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="deductionPercent">Deduction</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="deductionPercent" placeholder="20.00" min="0" max="100" step="0.01"
+                            required style="padding-right: 2.25rem;">
+                        <span class="percent-symbol">%</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="resetExchangeBtn" class="btn btn-secondary">Reset</button>
+                </div>
+            </form>
+
+            <div class="results-section">
+                <div class="result-box secondary-result">
+                    <span class="result-label">Gross Value</span>
+                    <div class="result-value" style="font-size: 1.5rem;">
+                        <span class="currency">৳</span>
+                        <span id="grossValueResult">0.00</span>
+                    </div>
+                </div>
+
+                <div class="result-box secondary-result"
+                    style="color: var(--error-color); border-color: rgba(239, 68, 68, 0.2); background-color: rgba(239, 68, 68, 0.05);">
+                    <span class="result-label" style="color: inherit;">Deduction Amount</span>
+                    <div class="result-value" style="font-size: 1.5rem;">
+                        <span class="currency" style="color: var(--error-color);">-৳</span>
+                        <span id="deductionAmountResult">0.00</span>
+                    </div>
+                </div>
+
+                <div class="result-box primary-result">
+                    <span class="result-label">Net Payable Value</span>
+                    <div class="result-value">
+                        <span class="currency">৳</span>
+                        <span id="netPayableResult">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script src="exchange.js"></script>
+</body>
+
+</html>
